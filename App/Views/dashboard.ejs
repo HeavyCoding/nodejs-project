@@ -1,11 +1,207 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Hello User</h1>
-</body>
-</html>
+
+<%- include('header') %>
+
+<body class="hold-transition light-skin skin-blue-light sidebar-mini dashboard5-layout">
+	
+<div class="wrapper">
+
+  <header class="main-header">
+	<div class="d-flex align-items-center logo-box justify-content-start">	
+		<!-- Logo -->
+		<a href="index5.html" class="logo">
+			<div class="logo-mini w-40">
+				<span class="light-logo"><img src="images/logo-dark.png" alt="logo"></span>
+				<span class="dark-logo"><img src="images/logo-light.png" alt="logo"></span>
+			</div>
+			<div class="logo-lg">
+				<span class="light-logo"><img src="images/logo-dark-text.png" alt="logo"></span>
+				<span class="dark-logo"><img src="images/logo-light-text.png" alt="logo"></span>
+			</div>
+		</a>	
+	</div>  
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-static-top pl-10">
+      <!-- Sidebar toggle button-->
+	  <div class="app-menu">
+		<a href="#" class="waves-effect waves-light nav-link rounded d-none d-md-inline-block push-btn sidebar-toggle" data-bs-toggle="push-menu" role="button">
+			<i class="mdi mdi-menu"></i>
+		</a>
+		<ul class="header-megamenu nav">
+			<li class="btn-group nav-item d-md-none">
+				<a href="#" class="waves-effect waves-light nav-link rounded push-btn" data-bs-toggle="push-menu" role="button">
+					<i class="mdi mdi-menu"></i>
+			    </a>
+			</li>
+		</ul>
+	  </div>
+		
+      <div class="navbar-custom-menu r-side">
+        <ul class="nav navbar-nav">	
+	      <!-- User Account-->
+          <li class="dropdown user user-menu">
+            <a href="#" class="waves-effect waves-light dropdown-toggle p-5" data-bs-toggle="dropdown" title="User">
+				<span class="header-user-greeting">Hi User</span>
+				<img src="images/avatar/1.jpg" class="avatar" alt="" />
+            </a>
+            <ul class="dropdown-menu animated flipInX">
+              <li class="user-body">
+				 <a class="dropdown-item" href="auth_login.html"><i class="fa fa-power-off text-muted me-2"></i> Logout</a>
+              </li>
+            </ul>
+          </li>	
+			
+        </ul>
+      </div>
+    </nav>
+  </header>
+  
+  <!-- Left side column. contains the logo and sidebar -->
+  <aside class="main-sidebar">
+    <!-- sidebar-->
+    <section class="sidebar">			
+      <!-- sidebar menu-->
+      <ul class="sidebar-menu m-0" data-widget="tree">
+  <li class="active">
+    <a href="index5.html">
+      <i class="mdi mdi-database"></i>
+      <span>Dashboard</span>
+    </a>
+  </li>
+</ul>
+    </section>
+  </aside>
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+	  <div class="container-full">
+	    <!-- Main content -->
+	    <section class="content">
+	      <div class="row">
+	        
+	        <div class="col-xl-4 col-lg-5">
+
+	          <!-- Profile Image -->
+	          <div class="box">
+	            <div class="box-body box-profile">
+	              <img class="profile-user-img rounded-circle img-fluid mx-auto d-block" src="images/5.jpg" alt="User profile picture">
+
+	              <h4 class="profile-username text-center">Jhone Mical</h4>
+
+	              <p class="text-muted text-center">Accoubts Manager Jindal Cop.</p>
+					
+	              <div class="row social-states">
+					  <div class="col-6 text-right"><a href="#" class="link"><i class="ion ion-ios-people-outline"></i> 254</a></div>
+					  <div class="col-6 text-left"><a href="#" class="link"><i class="ion ion-images"></i> 54</a></div>
+				  </div>
+	            
+	              <div class="row">
+	              	<div class="col-12">
+	              		<div class="profile-user-info pb-10">
+							<p>Email address </p>
+							<h6 class="margin-bottom">jhone.mical@yahoo.com</h6>
+							<p>Phone</p>
+							<h6 class="margin-bottom">+11 123 456 7890</h6> 
+							<p>Address</p>
+							<h6 class="margin-bottom">123, Lorem Ipsum, Florida, USA</h6>
+						</div>
+	             	</div>
+	              </div>
+	            </div>
+	            <!-- /.box-body -->
+	          </div>
+	          <!-- /.box -->
+	        </div>
+	        <!-- /.col -->
+			  
+			<div class="col-xl-8 col-lg-7">
+	          <div class="nav-tabs-custom rounded-4 overflow-hidden">
+	            <ul class="nav nav-tabs">
+	              <li><a class="active" href="#settings" data-bs-toggle="tab">Add Article</a></li>
+	              <li><a href="#activity" data-bs-toggle="tab">Article List</a></li>
+	            </ul>
+	                        
+	            <div class="tab-content">
+	              
+	              <div class="active tab-pane" id="settings">
+  <div class="box">
+    <div class="box-header with-border">
+      <h4 class="box-title">Add New Article</h4>
+    </div>
+    <div class="box-body">
+      <form id="articleForm" class="form-element">
+        <div class="form-group">
+          <label for="articleTitle">Title</label>
+          <input type="text" class="form-control" id="articleTitle" name="title" maxlength="120" required>
+        </div>
+        <div class="form-group">
+          <label for="articleDescription">Description</label>
+          <textarea class="form-control" id="articleDescription" name="description" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="articleImage">Image</label>
+          <input type="file" class="form-control" id="articleImage" name="image" accept="image/*" required>
+          <small id="articleImageError" class="text-danger" aria-live="polite"></small>
+        </div>
+        <button type="submit" class="btn btn-success">Add Article</button>
+      </form>
+    </div>
+  </div>
+</div>
+	              <!-- /.tab-pane -->
+
+	              <div class="tab-pane" id="activity">
+  <div class="box">
+    <div class="box-header with-border">
+      <h4 class="box-title">Article List</h4>
+    </div>
+    <div class="box-body">
+      <div id="articleList" class="article-list">
+        <div class="post">
+          <div class="user-block">
+            <div class="article-actions" aria-label="Article actions">
+              <button type="button" class="btn btn-sm btn-outline-primary article-edit" title="Edit article" aria-label="Edit article">
+                <i class="fa fa-edit"></i>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-danger article-trash" title="Trash article" aria-label="Trash article">
+                <i class="fa fa-trash-o"></i>
+              </button>
+            </div>
+            <div class="article-user-content">
+              <img class="img-bordered-sm rounded-circle" src="images/5.jpg" alt="article image">
+              <span class="username">
+                <a href="#" class="article-title-link">John Doe</a>
+              </span>
+              <span class="description">5 minutes ago</span>
+            </div>
+          </div>
+          <div class="activitytimeline">
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum.
+            </p>
+          </div>
+        </div>
+        <p id="emptyArticleList" class="text-muted mb-0" hidden>No articles added yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+	              <!-- /.tab-pane -->
+	            </div>
+	            <!-- /.tab-content -->
+	          </div>
+	          <!-- /.nav-tabs-custom -->
+	        </div>  
+			  
+	      </div>
+	      <!-- /.row -->
+			
+			
+			
+	      
+		</section>
+		<!-- /.content -->
+	  </div>
+  </div>
+  
+<%- include('footer') %>
+  

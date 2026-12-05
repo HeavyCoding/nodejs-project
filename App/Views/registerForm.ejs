@@ -1,35 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <!-- <form action="/register" method="post" enctype="multipart/form-data">
-        <input type="text" name="name">
-        <br><br>
-        <input type="email" name="email">
-        <br><br>
-        <input type="password" name="password">
-        <br><br>
-        <input type="file" name="profile">
-        <br><br>
-        <input type="submit">
-    </form> -->
-
-    <form action="/register" method="post" enctype="multipart/form-data">
-        <input type="text" name="name">
-        <br><br>
-        <input type="email" name="email">
-        <br><br>
-        <input type="password" name="password">
-        <br><br>
-        <input type="file" name="profile">
-        <br><br>
-        <input type="file" name="documents" multiple>
-        <br><br>
-        <input type="submit">
-    </form>
+<%- include('header') %>
+<body class="hold-transition theme-primary bg-img auth-page" style="background-image: url(images/auth-bg/bg-1.jpg)" data-overlay="5">
+  <div class="container auth-container">
+    <div class="row align-items-center justify-content-md-center">
+      <div class="col-12">
+        <div class="row justify-content-center no-gutters">
+          <div class="col-lg-5 col-md-5 col-12">
+            <div class="bg-white rounded shadow-lg">
+              <div class="content-top-agile p-20 pb-0">
+                <h2 class="text-primary">Create Account</h2>
+                <p class="mb-0">Register to get started.</p>
+              </div>
+              <div class="auth-card-body">
+                <form action="auth_login.html" method="post" enctype="multipart/form-data">
+                  <div class="form-group">
+                    <div class="input-group mb-3">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text bg-transparent"><span class="auth-icon auth-icon-user" aria-hidden="true"></span></span>
+                      </div>
+                      <input type="text" name="username" class="form-control pl-15 bg-transparent" placeholder="Username" autocomplete="username" required>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <div class="input-group mb-3">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text bg-transparent"><span class="auth-icon auth-icon-email" aria-hidden="true"></span></span>
+                      </div>
+                      <input type="email" name="email" class="form-control pl-15 bg-transparent" placeholder="Email" autocomplete="email" required>
+                    </div>
+                  </div>
+                 
+                  <div class="form-group">
+                    <div class="input-group mb-3">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text bg-transparent"><span class="auth-icon auth-icon-lock" aria-hidden="true"></span></span>
+                      </div>
+                      <input type="password" name="password" class="form-control pl-15 bg-transparent" placeholder="Password" autocomplete="new-password" required>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="profileImage">Profile Image</label>
+                    <input type="file" id="profileImage" name="profileImage" class="form-control" accept="image/*">
+                  </div>
+                   <div class="form-group">
+                    <div class="input-group mb-3">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text bg-transparent"><span class="auth-icon auth-icon-location" aria-hidden="true"></span></span>
+                      </div>
+                      <textarea name="address" class="form-control pl-15 bg-transparent" placeholder="Address" autocomplete="street-address" rows="3" required></textarea>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-12 text-center">
+                      <button type="submit" class="btn btn-danger mt-10">SIGN UP</button>
+                    </div>
+                  </div>
+                </form>
+                <div class="text-center">
+                  <p class="mt-15 mb-0">Already have an account? <a href="/login" class="text-warning ml-5">Sign In</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
