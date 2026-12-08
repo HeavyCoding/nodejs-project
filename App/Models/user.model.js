@@ -1,7 +1,7 @@
 let mongoose = require('mongoose')
 
-let employeeModel = new mongoose.Schema({
-        name:{
+let userModel = new mongoose.Schema({
+        username:{
             type:String,
             required:true
         },
@@ -14,16 +14,20 @@ let employeeModel = new mongoose.Schema({
             type:String,
             required:true,
         },
-        profile:{
+        profileImage:{
             type:String
         },
-        documents:{
-            type:[String]
+        address:{
+            type:String
+        },
+        userType:{
+            type:String,
+            default:'user'
         }
     },{
         timestamps:true
     }
 )
 
-module.exports=mongoose.model("employee",employeeModel)
+module.exports=mongoose.model("users",userModel)
  

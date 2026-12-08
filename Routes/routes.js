@@ -1,11 +1,12 @@
 const express = require('express')
- 
+ const {registerForm,registerUser,loginForm,loginAuthUser,logout} = require('../App/Controllers/AuthController')
+const {upload} = require('../middleware/upload')
+
 let router = express.Router();
   
-router.get('/register',(req,res)=>{
-    res.render('registerForm')
- })
-  
+router.get('/',registerForm)
+router.post('/register-user',upload.single('profileImage'),registerUser)
+
      
 router.get('/login',(req,res)=>{
     res.render('loginForm')

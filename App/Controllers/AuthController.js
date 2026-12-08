@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
-const employeeModel = require('../Models/employee.model')
+const userModel = require('../Models/user.model')
 
 const { name } = require('ejs')
 
@@ -14,19 +14,14 @@ exports.loginForm = (req,res)=>{
 
 exports.registerUser = async(req,res)=>{
     try{
-        // const {name,email,password} = req.body;
-        // const passHash = await bcrypt.hash(password,12)
-        // await employeeModel.create({
-        //     name,email,password:passHash
-        // })
-       
+        
+    
         req.body.password = await bcrypt.hash(req.body.password,12) 
-        //req.body.profile = req.file ? req.file.filename : null
+        req.body.profileImage = req.file ? req.file.filename : null
        //  req.body.profile = req.files.map(file=>file.filename)       
-        req.body.profile = req.files.profile ? req.files.profile[0].filename : null
-        req.body.documents = req.files.documents ? req.files.documents.map(file=>file.filename) : null
-        await employeeModel.create(req.body)
-           res.redirect('/')
+       // req.body.profileImage = req.files.profileImage ? req.files.profileImage[0].filename : null
+        await userModel.create(req.body)
+           res.redirect('/login')
        }catch(error){
            res.status(400).json({
                success:false,
@@ -38,7 +33,7 @@ exports.registerUser = async(req,res)=>{
 exports.loginAuthUser = async(req,res)=>{
     try{
         const {email,password} = req.body;
-        const user = await employeeModel.findOne({email})
+        const user = await userModel.findOne({email})
         if(!user){
             return res.status(401,res.send("Invalid user"))
         }
