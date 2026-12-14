@@ -1,7 +1,8 @@
 const express = require('express')
- const {registerForm,registerUser,loginForm,loginAuthUser,logout} = require('../App/Controllers/AuthController')
+ const {registerForm,registerUser,loginAuthUser,logout} = require('../App/Controllers/AuthController')
 const {upload} = require('../middleware/upload')
-
+const {isAuth,isLogin,refreshToken} = require('../middleware/auth')
+const {authRole} = require('../middleware/roles')
 let router = express.Router();
   
 router.get('/',registerForm)
@@ -12,10 +13,15 @@ router.get('/login',(req,res)=>{
     res.render('loginForm')
  })
 
+ 
+ router.post('/login',loginAuthUser)
+ router.get('/refresh-token',refreshToken)
 
-      
-router.get('/dashboard',(req,res)=>{
-    res.render('dashboard')
+
+   
+ router.get('/logout',logout)   
+ router.get('/dashboard',isAuth,authRole('user','admin'),(req,res)=>{
+    res.render('dashboard',{user:req.user})
  })
 
 

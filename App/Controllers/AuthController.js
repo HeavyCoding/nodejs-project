@@ -7,11 +7,7 @@ const { name } = require('ejs')
 exports.registerForm = (req,res)=>{
     res.render('registerForm')
 }
- 
-exports.loginForm = (req,res)=>{
-    res.render('loginForm')
-}
-
+  
 exports.registerUser = async(req,res)=>{
     try{
         
@@ -46,7 +42,7 @@ exports.loginAuthUser = async(req,res)=>{
 
        // req.session.userID = user._id;
         const token = jwt.sign(
-            {userID: user._id},
+            {userID: user._id,userType: user.userType,username:user.username},
             process.env.JWT_SECRECT_KEY,
             {expiresIn:'10s'} //1 day
         )
@@ -57,7 +53,7 @@ exports.loginAuthUser = async(req,res)=>{
         })
 
         const refreshToken = jwt.sign(
-            {userID: user._id},
+            {userID: user._id,userType: user.userType,username:user.username},
             process.env.REFRESHJWT_SECRECT_KEY,
             {expiresIn:'7d'} //1 day
         )
@@ -66,6 +62,8 @@ exports.loginAuthUser = async(req,res)=>{
              maxAge:7 * 24 * 60 * 60 * 1000, //7 days
              httpOnly:false
         })
+
+        const userData = {userData:user};
 
         res.redirect('/dashboard')
     }catch(error){

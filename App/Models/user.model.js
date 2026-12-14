@@ -22,6 +22,7 @@ let userModel = new mongoose.Schema({
         },
         userType:{
             type:String,
+            enum:['user','admin'],
             default:'user'
         }
     },{
