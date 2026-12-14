@@ -10,10 +10,17 @@ const jwt = require('jsonwebtoken')
 
 
 exports.isLogin = (req,res,next)=>{
-    if(req.cookies.authToken){
-        return res.redirect('/dashboard')
+      const token = req.cookies.authToken;
+        if(!token){
+              return next()
+        }
+    try{
+       jwt.verify(token, process.env.JWT_SECRECT_KEY)
+       return res.redirect('/dashboard')
+    }catch(error){
+       res.clearCookie('authToken');
+       return next();
     }
-    next()
 }
 
 exports.isAuth = (req,res,next)=>{
@@ -47,7 +54,7 @@ exports.refreshToken = (req,res,next)=>{
         )
                
         res.cookie('authToken',authToken,{
-            maxAge:10* 1000,
+            maxAge:24* 60 * 60 * 1000, //24 hours
             httpOnly:false
         })
         

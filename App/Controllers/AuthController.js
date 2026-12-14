@@ -44,18 +44,18 @@ exports.loginAuthUser = async(req,res)=>{
         const token = jwt.sign(
             {userID: user._id,userType: user.userType,username:user.username},
             process.env.JWT_SECRECT_KEY,
-            {expiresIn:'10s'} //1 day
+            {expiresIn:'1d'} //1 day
         )
         
         res.cookie('authToken',token,{
-             maxAge:10* 1000,
+             maxAge:24* 60 * 60 * 1000, //24 hours
              httpOnly:false
         })
 
         const refreshToken = jwt.sign(
             {userID: user._id,userType: user.userType,username:user.username},
             process.env.REFRESHJWT_SECRECT_KEY,
-            {expiresIn:'7d'} //1 day
+            {expiresIn:'7d'} //7 days
         )
         
         res.cookie('refreshToken',refreshToken,{
