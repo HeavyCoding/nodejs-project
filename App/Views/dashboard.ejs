@@ -41,7 +41,7 @@
           <li class="dropdown user user-menu">
             <a href="#" class="waves-effect waves-light dropdown-toggle p-5" data-bs-toggle="dropdown" title="User">
 				<span class="header-user-greeting"><%= user.username %></span>
-				<img src="images/avatar/1.jpg" class="avatar" alt="" />
+				<img src="/uploads/<%= user.profileImage %>" class="avatar" alt="" />
             </a>
             <ul class="dropdown-menu animated flipInX">
               <li class="user-body">
@@ -83,11 +83,11 @@
 	          <!-- Profile Image -->
 	          <div class="box">
 	            <div class="box-body box-profile">
-	              <img class="profile-user-img rounded-circle img-fluid mx-auto d-block" src="images/5.jpg" alt="User profile picture">
+	              <img class="profile-user-img rounded-circle img-fluid mx-auto d-block" src="/uploads/<%= user.profileImage %>" alt="User profile picture">
 
-	              <h4 class="profile-username text-center">Jhone Mical</h4>
+	              <h4 class="profile-username text-center"><%= user.username %></h4>
 
-	              <p class="text-muted text-center">Accoubts Manager Jindal Cop.</p>
+	              <p class="text-muted text-center"><%= user.userType %></p>
 					
 	              <div class="row social-states">
 					  <div class="col-6 text-right"><a href="#" class="link"><i class="ion ion-ios-people-outline"></i> 254</a></div>
@@ -97,13 +97,12 @@
 	              <div class="row">
 	              	<div class="col-12">
 	              		<div class="profile-user-info pb-10">
-							<p>Email address </p>
-							<h6 class="margin-bottom">jhone.mical@yahoo.com</h6>
-							<p>Phone</p>
-							<h6 class="margin-bottom">+11 123 456 7890</h6> 
-							<p>Address</p>
-							<h6 class="margin-bottom">123, Lorem Ipsum, Florida, USA</h6>
-						</div>
+                <p>Email address </p>
+                <h6 class="margin-bottom"><%= user.email %></h6>
+               
+                <p>Address</p>
+                <h6 class="margin-bottom"><%= user.address %></h6>
+              </div>
 	             	</div>
 	              </div>
 	            </div>
@@ -123,68 +122,75 @@
 	            <div class="tab-content">
 	              
 	              <div class="active tab-pane" id="settings">
-  <div class="box">
-    <div class="box-header with-border">
-      <h4 class="box-title">Add New Article</h4>
-    </div>
-    <div class="box-body">
-      <form action="/add-article" id="articleForm" class="form-element" method="POST" enctype="multipart/form-data">
-        <div class="form-group">
-          <label for="articleTitle">Title</label>
-          <input type="text" class="form-control" id="articleTitle" name="title" maxlength="120" required>
-        </div>
-        <div class="form-group">
-          <label for="articleDescription">Description</label>
-          <textarea class="form-control" id="articleDescription" name="description" rows="4" required></textarea>
-        </div>
-        <div class="form-group">
-          <label for="articleImage">Image</label>
-          <input type="file" class="form-control" id="articleImage" name="image" accept="image/*" required>
-          <small id="articleImageError" class="text-danger" aria-live="polite"></small>
-        </div>
-        <button type="submit" class="btn btn-success">Add Article</button>
-      </form>
-    </div>
-  </div>
-</div>
+                  <div class="box">
+                    <div class="box-header with-border">
+                      <h4 class="box-title">Add New Article</h4>
+                    </div>
+                    <div class="box-body">
+                      <form action="/add-article" id="articleForm" class="form-element" method="POST" enctype="multipart/form-data">
+                        <div class="form-group">
+                          <label for="articleTitle">Title</label>
+                          <input type="text" class="form-control" id="articleTitle" name="title" maxlength="120" required>
+                        </div>
+                        <div class="form-group">
+                          <label for="articleDescription">Description</label>
+                          <textarea class="form-control" id="articleDescription" name="description" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                          <label for="articleImage">Image</label>
+                          <input type="file" class="form-control" id="articleImage" name="image" accept="image/*" required>
+                          <small id="articleImageError" class="text-danger" aria-live="polite"></small>
+                        </div>
+                        <button type="submit" class="btn btn-success">Add Article</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
 	              <!-- /.tab-pane -->
 
 	              <div class="tab-pane" id="activity">
-  <div class="box">
-    <div class="box-header with-border">
-      <h4 class="box-title">Article List</h4>
-    </div>
-    <div class="box-body">
-      <div id="articleList" class="article-list">
-        <div class="post">
-          <div class="user-block">
-            <div class="article-actions" aria-label="Article actions">
-              <button type="button" class="btn btn-sm btn-outline-primary article-edit" title="Edit article" aria-label="Edit article">
-                <i class="fa fa-edit"></i>
-              </button>
-              <button type="button" class="btn btn-sm btn-outline-danger article-trash" title="Trash article" aria-label="Trash article">
-                <i class="fa fa-trash-o"></i>
-              </button>
-            </div>
-            <div class="article-user-content">
-              <img class="img-bordered-sm rounded-circle" src="images/5.jpg" alt="article image">
-              <span class="username">
-                <a href="#" class="article-title-link">John Doe</a>
-              </span>
-              <span class="description">5 minutes ago</span>
-            </div>
-          </div>
-          <div class="activitytimeline">
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum.
-            </p>
-          </div>
-        </div>
-        <p id="emptyArticleList" class="text-muted mb-0" hidden>No articles added yet.</p>
-      </div>
-    </div>
-  </div>
-</div>
+                <div class="box">
+                  <div class="box-header with-border">
+                    <h4 class="box-title">Article List</h4>
+                  </div>
+                  <div class="box-body">
+                    <div id="articleList" class="article-list">
+                      <% if(articles.length > 0) { %>
+                      <% articles.forEach((article)=> { %> 
+                        <div class="post">
+                          <div class="user-block">
+                            <div class="article-actions" aria-label="Article actions">
+                              <button type="button" class="btn btn-sm btn-outline-primary article-edit" title="Edit article" aria-label="Edit article">
+                                <i class="fa fa-edit"></i>
+                              </button>
+                              <button type="button" class="btn btn-sm btn-outline-danger article-trash" title="Trash article" aria-label="Trash article">
+                                <i class="fa fa-trash-o"></i>
+                              </button>
+                            </div>
+                            <div class="article-user-content">
+                              <img class="img-bordered-sm rounded-circle" src="/uploads/<%= article.image %>" alt="article image">
+                              <span class="username">
+                                <a href="#" class="article-title-link"><%= article.title %></a>
+                              </span>
+                              <span class="description"><%= article.createdAt.toLocaleDateString() %></span>
+                            </div>
+                          </div>
+                          <div class="activitytimeline">
+                            <p>
+                              <%= article.description %>
+                            </p>
+                          </div>
+                      
+                        <% }) %>
+                        <% } else { %>
+                          <p id="" class="text-muted mb-0">No articles added yet.</p>
+                        <% } %>
+                          </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 	              <!-- /.tab-pane -->
 	            </div>
 	            <!-- /.tab-content -->

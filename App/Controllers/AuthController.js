@@ -42,7 +42,7 @@ exports.loginAuthUser = async(req,res)=>{
 
        // req.session.userID = user._id;
         const token = jwt.sign(
-            {userID: user._id,userType: user.userType,username:user.username},
+            {userID: user._id,userType: user.userType,username:user.username,email:user.email,address:user.address,profileImage:user.profileImage},
             process.env.JWT_SECRECT_KEY,
             {expiresIn:'1d'} //1 day
         )
@@ -53,7 +53,7 @@ exports.loginAuthUser = async(req,res)=>{
         })
 
         const refreshToken = jwt.sign(
-            {userID: user._id,userType: user.userType,username:user.username},
+            {userID: user._id,userType: user.userType,username:user.username,email:user.email,address:user.address,profileImage:user.profileImage},
             process.env.REFRESHJWT_SECRECT_KEY,
             {expiresIn:'7d'} //7 days
         )

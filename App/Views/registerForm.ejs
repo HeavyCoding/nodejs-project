@@ -11,7 +11,7 @@
                 <p class="mb-0">Register to get started.</p>
               </div>
               <div class="auth-card-body">
-                <form action="/register-user" method="post" enctype="multipart/form-data">
+                <form action="/register-user" method="post" enctype="multipart/form-data" autocomplete="off">
                   <div class="form-group">
                     <div class="input-group mb-3">
                       <div class="input-group-prepend">
@@ -47,7 +47,8 @@
                       <div class="input-group-prepend">
                         <span class="input-group-text bg-transparent"><span class="auth-icon auth-icon-location" aria-hidden="true"></span></span>
                       </div>
-                      <textarea name="address" class="form-control pl-15 bg-transparent" placeholder="Address" autocomplete="street-address" rows="3" ></textarea>
+                      <textarea name="address" class="form-control pl-15 bg-transparent" placeholder="Address" autocomplete="street-address" rows="3" autocomplete="off"
+                       ></textarea>
                     </div>
                   </div>
                   <div class="row">

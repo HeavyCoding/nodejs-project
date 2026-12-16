@@ -6,7 +6,8 @@ const asyncHandler = require('express-async-handler')
 let articleFetch = asyncHandler(async (req,res)=>{
         const article= await articleModel.find()
         return res.render('dashboard',{
-            articles:article
+            articles:article,
+            user:req.user
         })
  })
 
@@ -14,11 +15,8 @@ let articleCreate = async (req,res)=>{
    try{
  
     req.body.image = req.file ? req.file.filename : null
-    const article= await articleModel.create(req.body)
-        res.status(201).json({
-            success:true,
-            data:article
-        })
+    await articleModel.create(req.body)
+    return res.redirect('/dashboard') 
     }catch(error){
         res.status(400).json({
             success:false,

@@ -21,9 +21,7 @@ router.get('/login',isLogin,(req,res)=>{
  router.post('/add-article',isAuth,upload.single('image'),authRole('user','admin'),articleCreate)
    
  router.get('/logout',logout)   
- router.get('/dashboard',isAuth,authRole('user','admin'),(req,res)=>{
-    res.render('dashboard',{user:req.user})
- })
+ router.get('/dashboard',isAuth,authRole('user','admin') ,articleFetch)
 
 
  module.exports=router;
